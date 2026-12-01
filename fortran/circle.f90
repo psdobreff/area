@@ -1,6 +1,6 @@
 !> Circle shape.
-module circle_mod
-   use shape_base_mod, only: shape_t, fmt
+module circle
+   use shape_base, only: shape_t, fmt
    implicit none
    private
 
@@ -29,4 +29,4 @@ contains
       s = 'Circle (radius = ' // fmt(this%radius) // ')'
    end function circle_describe
 
-end module circle_mod
+end module circle

@@ -1,6 +1,6 @@
 !> Square shape.
-module square_mod
-   use shape_base_mod, only: shape_t, fmt
+module square
+   use shape_base, only: shape_t, fmt
    implicit none
    private
 
@@ -27,4 +27,4 @@ contains
       s = 'Square (side = ' // fmt(this%side) // ')'
    end function square_describe
 
-end module square_mod
+end module square

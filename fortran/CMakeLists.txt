@@ -15,12 +15,12 @@ set(SHAPE_INPUT ${CMAKE_CURRENT_SOURCE_DIR}/../shape.in CACHE FILEPATH
 # CMake scans Fortran sources for module dependencies, so no manual
 # ordering is needed.
 add_executable(area_fortran
-  shape_base_mod.f90
-  rectangle_mod.f90
-  square_mod.f90
-  circle_mod.f90
-  right_triangle_mod.f90
-  shapes_mod.f90
+  shape_base.f90
+  rectangle.f90
+  square.f90
+  circle.f90
+  right_triangle.f90
+  shapes.f90
   area.f90
 )
 set_target_properties(area_fortran PROPERTIES

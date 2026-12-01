@@ -1,6 +1,6 @@
 !> Right triangle shape (defined by its two legs).
-module right_triangle_mod
-   use shape_base_mod, only: shape_t, fmt
+module right_triangle
+   use shape_base, only: shape_t, fmt
    implicit none
    private
 
@@ -29,4 +29,4 @@ contains
           ', height = ' // fmt(this%height) // ')'
    end function right_triangle_describe
 
-end module right_triangle_mod
+end module right_triangle

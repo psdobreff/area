@@ -3,7 +3,7 @@
 !> `shape_t` declares the interface every shape must implement; concrete
 !> types (one per file) extend it and provide their own `area` and
 !> `describe` procedures.
-module shape_base_mod
+module shape_base
    implicit none
    private
 
@@ -40,4 +40,4 @@ contains
       s = trim(adjustl(buf))
    end function fmt
 
-end module shape_base_mod
+end module shape_base

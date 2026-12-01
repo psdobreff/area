@@ -3,12 +3,12 @@
 !> Re-exports the base type and every concrete shape (each defined in its
 !> own file), and provides `create_shape`, which builds the right concrete
 !> type from a name and a list of dimensions.
-module shapes_mod
-   use shape_base_mod,     only: shape_t
-   use rectangle_mod,      only: rectangle_t
-   use square_mod,         only: square_t
-   use circle_mod,         only: circle_t
-   use right_triangle_mod, only: right_triangle_t
+module shapes
+   use shape_base,     only: shape_t
+   use rectangle,      only: rectangle_t
+   use square,         only: square_t
+   use circle,         only: circle_t
+   use right_triangle, only: right_triangle_t
    implicit none
    private
 
@@ -78,4 +78,4 @@ contains
       end do
    end function to_lower
 
-end module shapes_mod
+end module shapes

@@ -1,6 +1,6 @@
 !> Rectangle shape.
-module rectangle_mod
-   use shape_base_mod, only: shape_t, fmt
+module rectangle
+   use shape_base, only: shape_t, fmt
    implicit none
    private
 
@@ -29,4 +29,4 @@ contains
           ', height = ' // fmt(this%height) // ')'
    end function rectangle_describe
 
-end module rectangle_mod
+end module rectangle

@@ -9,7 +9,7 @@
 !>     right_triangle  <base> <height>
 !> Blank lines and lines beginning with '#' or '!' are ignored.
 program area
-   use shapes_mod, only: shape_t, create_shape
+   use shapes, only: shape_t, create_shape
    implicit none
 
    integer, parameter :: max_line = 512, max_dims = 8
