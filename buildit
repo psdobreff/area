@@ -1,4 +1,26 @@
+#!/bin/bash
+# Configure, build and run both versions.
+# On NERSC Perlmutter, use the Cray GNU programming environment and its
+# compiler wrappers (CC / ftn); elsewhere, fall back to the CMake defaults
+# (Homebrew GCC 16, see cmake/brew-gcc16.cmake).
+set -euo pipefail
+
+cmake_args=()
+
+if [[ "${NERSC_HOST:-}" == "perlmutter" ]]; then
+  # `module` is a shell function that non-interactive shells may not have.
+  if ! type module >/dev/null 2>&1; then
+    source /usr/share/lmod/lmod/init/bash
+  fi
+  # The compile flags (-std=f2018, -fdefault-real-8, ...) are GNU-specific.
+  module load PrgEnv-gnu
+  module load cmake
+
+  cmake_args+=(-DCMAKE_CXX_COMPILER=CC -DCMAKE_Fortran_COMPILER=ftn)
+fi
+
 cmake -S . \
-      -B build 
+      -B build \
+      "${cmake_args[@]}"
 cmake --build build \
       --target run
