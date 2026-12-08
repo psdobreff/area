@@ -22,6 +22,6 @@ fi
 
 cmake -S . \
       -B build \
-      "${cmake_args[@]}"
+      ${cmake_args[@]+"${cmake_args[@]}"}
 cmake --build build \
       --target run
